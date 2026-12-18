@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Ancla — Pausa Consciente PC",
+  "version": "1.0.0",
+  "description": "Frena el scroll automático en PC con pausas de respiración de 10s, pases de 5 minutos y modo estricto. 100% gratis.",
+  "permissions": ["storage", "tabs", "alarms"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ancla — Pausa Consciente",
+    "default_icon": {
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "icons": {
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

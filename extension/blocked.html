@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ancla — Pausa Consciente</title>
+    <link rel="stylesheet" href="blocked.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card">
+        <div class="badge" id="mode-badge">Pausa Consciente</div>
+        <h1 id="title">Un segundo antes de entrar</h1>
+        <p class="subtitle" id="subtitle"></p>
+
+        <div class="orb-wrap" id="orb-wrap">
+          <div class="orb-halo"></div>
+          <div class="orb-core">
+            <span id="countdown">10</span>
+          </div>
+        </div>
+
+        <p class="breath-hint" id="breath-hint">Inhala despacio...</p>
+
+        <div class="strict-box hidden" id="strict-box">
+          <div class="strict-label">Ancla Firme activa</div>
+          <div class="strict-timer" id="strict-timer">00:00</div>
+          <p class="tiny">
+            Activaste el Modo Estricto. Esta web permanecerá cerrada hasta que acabe tu bloque de
+            enfoque.
+          </p>
+        </div>
+
+        <div class="actions" id="actions">
+          <button type="button" class="btn btn-primary" id="resist-btn">
+            Cierro esta pestaña (¡Impulso vencido!)
+          </button>
+          <button type="button" class="btn btn-secondary hidden" id="pass-btn">
+            Entrar solo 5 minutos con alarma
+          </button>
+        </div>
+
+        <p class="tiny" id="stats-line"></p>
+      </section>
+    </main>
+    <script src="blocked.js"></script>
+  </body>
+</html>

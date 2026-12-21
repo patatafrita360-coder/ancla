@@ -277,11 +277,20 @@ export function PauseFlow({
                 <p className="muted">
                   {passExpired
                     ? `Ya pasaron tus 5 minutos en ${appName}. Cierra la app ahora antes de que empiece el scroll infinito.`
-                    : `Deja esta pantalla abierta en segundo plano. Cuando acabe el temporizador sonará una campana suave para recordarte salir de ${appName}.`}
+                    : `Pulsa «Entrar en Instagram ahora»: el atajo Ancla pase activa tu pase de 5 minutos y abre Instagram sin que la automatización te devuelva aquí. Cuando acabe el temporizador sonará una campana suave para recordarte salir de ${appName}.`}
                 </p>
               </div>
 
-              <button type="button" className="btn btn-primary" onClick={onClose}>
+              {!passExpired && appName.toLowerCase().includes('instagram') && (
+                <a
+                  className="btn btn-primary"
+                  style={{ padding: '16px 18px', fontSize: 15, textDecoration: 'none' }}
+                  href="shortcuts://run-shortcut?name=Ancla%20pase"
+                >
+                  Entrar en Instagram ahora
+                </a>
+              )}
+              <button type="button" className="btn btn-secondary" onClick={onClose}>
                 {passExpired ? 'Ya cerré la app' : 'Entendido, volver'}
               </button>
             </>

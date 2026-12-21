@@ -232,23 +232,33 @@ export function SetupGuide({
 
         <div className="card-elevated stack-sm">
           <div style={{ fontWeight: 700, fontSize: 14 }}>
-            Truco 1 · Pausa de 10s al abrir Instagram
+            Truco 1 · Pausa de 10s al abrir Instagram (sin bucle)
           </div>
           <ol style={{ margin: 0, paddingLeft: 18, color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.65 }}>
             <li>
-              Publica la carpeta <code>dist/</code> en HTTPS gratis y ábrela en Safari →{' '}
-              <strong>Compartir → Añadir a pantalla de inicio</strong>.
+              Crea un modo de concentración llamado <strong>Ancla</strong> en{' '}
+              <strong>Ajustes → Modos de concentración → + → Personalizado</strong>, permisivo:
+              notificaciones de todas las apps y sin personalizar pantallas. Solo sirve de marca
+              temporal del pase.
             </li>
             <li>
-              En tu iPhone abre <strong>Atajos → Automatización → + → App</strong>.
+              Crea un atajo llamado exactamente <strong>Ancla pase</strong>:{' '}
+              <strong>Ajustar fecha</strong> (fecha actual + 5 minutos) →{' '}
+              <strong>Definir enfoque</strong> (activar <strong>Ancla</strong> hasta esa fecha) →{' '}
+              <strong>Abrir app → Instagram</strong>.
             </li>
             <li>
-              Elige <strong>Instagram</strong>, marca <strong>Se abre</strong> y{' '}
-              <strong>Ejecutar inmediatamente</strong>.
+              En <strong>Atajos → Automatización → + → App → Instagram → Se abre → Ejecutar
+              inmediatamente</strong>: <strong>Obtener enfoque actual</strong> →{' '}
+              <strong>Si</strong> el enfoque es <strong>Ancla</strong> →{' '}
+              <strong>Detener este atajo</strong> → <strong>Si no</strong> →{' '}
+              <strong>Abrir URL</strong> con el enlace de <strong>Instagram Reels</strong> de abajo
+              → <strong>Fin del si</strong>.
             </li>
             <li>
-              Añade la acción <strong>Abrir URL</strong> y pega el enlace de{' '}
-              <strong>Instagram Reels</strong> de abajo.
+              Al confirmar en Ancla, «Entrar en Instagram ahora» ejecuta <strong>Ancla pase</strong>:
+              marca de 5 minutos y entras sin que la automatización te devuelva aquí. Al caducar
+              la marca, la siguiente apertura vuelve a pasar por la pausa.
             </li>
           </ol>
         </div>

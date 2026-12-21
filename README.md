@@ -38,11 +38,12 @@ Así bloqueas **solo X** y Safari sigue funcionando normal para todo lo demás.
    - Abre la app **Atajos** → **Automatización** → **+** → **App** → elige **Instagram**.
    - Marca **Se abre** y **Ejecutar inmediatamente** → añade la acción **Definir filtros de color → Activar**.
    - Crea otra automatización para **Instagram** → **Se cierra** → **Ejecutar inmediatamente** → **Definir filtros de color → Desactivar**.
-2. **Pausa consciente de 10 s antes de abrir Instagram:**
-   - Sube la carpeta `dist/` gratis a [https://app.netlify.com/drop](https://app.netlify.com/drop) para tener una URL HTTPS.
-   - Ábrela en Safari → **Compartir → Añadir a pantalla de inicio**.
-   - Copia en la pestaña **Configurar** el enlace `https://tu-web/?pausa=Instagram%20Reels`.
-   - En **Atajos → Automatización → + → App → Instagram → Se abre → Ejecutar inmediatamente**, añade la acción **Abrir URL** con ese enlace.
+2. **Pausa consciente de 10 s antes de abrir Instagram (sin bucle):**
+   - La automatización salta al abrir Instagram y te lleva a Ancla. Para poder entrar cuando confirmas, el pase usa un modo de concentración como marca temporal: mientras está activo, la automatización no te devuelve a Ancla.
+   - Crea un modo de concentración llamado **Ancla** en **Ajustes → Modos de concentración → + → Personalizado**. Déjalo permisivo: permite notificaciones de todas las apps y no personalices pantallas, para que solo sirva de marca.
+   - Crea un atajo llamado exactamente **Ancla pase** con estas acciones: **Ajustar fecha** (fecha actual + 5 minutos) → **Definir enfoque** (activar **Ancla** hasta esa fecha) → **Abrir app → Instagram**.
+   - En **Atajos → Automatización → + → App → Instagram → Se abre → Ejecutar inmediatamente**, pon: **Obtener enfoque actual** → **Si** el enfoque es **Ancla** → **Detener este atajo** → **Si no** → **Abrir URL** con `https://patatafrita360-coder.github.io/ancla/?pausa=Instagram%20Reels` → **Fin del si**.
+   - Al confirmar en Ancla, el botón «Entrar en Instagram ahora» ejecuta **Ancla pase**: activa la marca 5 minutos y abre Instagram sin bucle. Pasados esos 5 minutos, la siguiente apertura vuelve a pasar por la pausa.
 
 ---
 

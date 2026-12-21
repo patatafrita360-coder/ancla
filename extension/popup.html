@@ -10,7 +10,7 @@
       <header class="header">
         <div>
           <h1>Ancla PC</h1>
-          <p class="tiny">Freno anti-doomscrolling</p>
+          <p class="tiny" id="stats-subtitle">0 min en pases hoy</p>
         </div>
         <span class="pill" id="resisted-pill">0 vencidos hoy</span>
       </header>
@@ -20,10 +20,13 @@
         <div id="strict-status" class="strict-status hidden"></div>
         <div class="btn-grid" id="strict-buttons">
           <button type="button" class="btn-chip" data-mins="15">15 min</button>
-          <button type="button" class="btn-chip" data-mins="25">25 min</button>
-          <button type="button" class="btn-chip" data-mins="45">45 min</button>
+          <button type="button" class="btn-chip" data-mins="30">30 min</button>
           <button type="button" class="btn-chip" data-mins="60">60 min</button>
+          <button type="button" class="btn-chip" data-mins="120">2 h</button>
         </div>
+        <button type="button" class="btn-tomorrow" id="lock-tomorrow-btn">
+          Bloquear hasta mañana (07:00)
+        </button>
       </section>
 
       <section class="section">
@@ -38,7 +41,7 @@
       <section class="section">
         <div class="section-title">Tu App Web Ancla (opcional)</div>
         <div class="add-form">
-          <input type="url" id="web-url" placeholder="https://patatafrita360-coder.github.io/ancla/" />
+          <input type="url" id="web-url" placeholder="https://tu-ancla.netlify.app/" />
           <button type="button" id="open-web">Abrir</button>
         </div>
       </section>

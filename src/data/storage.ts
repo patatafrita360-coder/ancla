@@ -3,12 +3,9 @@ import type { AnclaState, UserSettings } from '../types/ancla';
 const STORAGE_KEY = 'ancla_state_v1';
 
 export const DEFAULT_TRAP_APPS = [
-  'TikTok',
-  'Instagram',
-  'YouTube',
-  'X (Twitter)',
-  'Reddit',
-  'Twitch',
+  'Instagram Reels',
+  'X (Safari)',
+  'X (Chrome)',
 ];
 
 export const DEFAULT_SETTINGS: UserSettings = {

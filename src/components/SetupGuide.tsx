@@ -3,6 +3,7 @@ import {
   Check,
   Copy,
   Download,
+  Globe,
   Laptop,
   Play,
   Plus,
@@ -33,7 +34,7 @@ export function SetupGuide({
   onNotify,
 }: SetupGuideProps) {
   const defaultOrigin = useMemo(() => {
-    if (typeof window === 'undefined') return 'https://patatafrita360-coder.github.io/ancla/';
+    if (typeof window === 'undefined') return 'https://tu-ancla.netlify.app/';
     return `${window.location.origin}${window.location.pathname}`;
   }, []);
 
@@ -124,45 +125,156 @@ export function SetupGuide({
   return (
     <div className="stack">
       <div>
-        <h1 style={{ fontSize: 23 }}>Configurar iPhone, PC y Ajustes</h1>
+        <h1 style={{ fontSize: 23 }}>Tus 3 batallas: X y Reels</h1>
         <p className="muted">
-          Sin suscripciones ni cuentas de pago: conecta las herramientas gratuitas de tu iPhone y
-          tu navegador.
+          Sin suscripciones ni cuentas de pago: configuración directa para{' '}
+          <strong>X en Chrome</strong>, <strong>X en Safari</strong> e{' '}
+          <strong>Instagram Reels en iPhone</strong>.
         </p>
       </div>
 
-      {/* Section 1: iPhone Automation */}
+      {/* Battle 1: X in Chrome (PC) */}
+      <div className="card stack">
+        <div className="row">
+          <div className="brand-logo">
+            <Laptop size={18} />
+          </div>
+          <div>
+            <h2 style={{ fontSize: 18 }}>Batalla 1 · X en Chrome (PC)</h2>
+            <p className="tiny">Empieza aquí · Te lleva 1 minuto y funciona de inmediato</p>
+          </div>
+        </div>
+
+        <ol style={{ margin: 0, paddingLeft: 18, color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.7 }}>
+          <li>
+            Abre una pestaña nueva en Chrome y ve a <code>chrome://extensions</code>.
+          </li>
+          <li>
+            Activa arriba a la derecha el interruptor <strong>Modo de desarrollador</strong>.
+          </li>
+          <li>
+            Pulsa <strong>Cargar descomprimida</strong> y selecciona la carpeta:
+            <div className="code-box" style={{ marginTop: 6 }}>
+              C:\Users\Jaime\.gemini\antigravity\scratch\ancla\extension
+            </div>
+          </li>
+          <li>
+            ¡Listo! Fija el icono de <strong>Ancla PC</strong> en la barra del navegador.
+          </li>
+        </ol>
+
+        <div className="card-elevated stack-sm">
+          <div style={{ fontWeight: 700, fontSize: 14 }}>Qué te protege automáticamente en Chrome:</div>
+          <p className="muted">
+            • Intercepta <strong>x.com</strong>, <strong>twitter.com</strong> e{' '}
+            <strong>instagram.com/reels</strong> con respiración de 10 segundos.
+            <br />• Te da un pase corto de <strong>3 minutos</strong> que vuelve a bloquearte la
+            pestaña automáticamente al acabar.
+            <br />• Incluye bloques estrictos (15/30/60 min / 2 h) y el botón{' '}
+            <strong>“Bloquear hasta mañana (07:00)”</strong> para cortar en seco sin pelear con la
+            tentación.
+          </p>
+        </div>
+      </div>
+
+      {/* Battle 2: X in Safari (iPhone) */}
+      <div className="card stack">
+        <div className="row">
+          <div className="brand-logo">
+            <Globe size={18} />
+          </div>
+          <div>
+            <h2 style={{ fontSize: 18 }}>Batalla 2 · X en Safari (iPhone)</h2>
+            <p className="tiny">Bloqueo real gratis sin afectar al resto de webs en Safari</p>
+          </div>
+        </div>
+
+        <div className="card-elevated stack-sm">
+          <div style={{ fontWeight: 700, fontSize: 14 }}>Opción A · Límite diario (ej. 15 min/día)</div>
+          <p className="muted">
+            Ve a <strong>Ajustes → Tiempo de uso → Límites de uso de apps → Añadir límite</strong> →
+            baja hasta <strong>Sitios web</strong> → añade <code>x.com</code> y{' '}
+            <code>twitter.com</code> → elige <strong>15 minutos</strong> al día.
+          </p>
+        </div>
+
+        <div className="card-elevated stack-sm">
+          <div style={{ fontWeight: 700, fontSize: 14 }}>
+            Opción B · Bloqueo total en Safari (modo nuclear gratis)
+          </div>
+          <p className="muted">
+            Ve a{' '}
+            <strong>
+              Ajustes → Tiempo de uso → Restricciones de contenido y privacidad → App Store,
+              contenido, web y juegos → Contenido web → Limitar sitios web para adultos → Nunca
+              permitir → Añadir sitio web
+            </strong>{' '}
+            y escribe <code>x.com</code> (y luego <code>twitter.com</code>).
+          </p>
+          <p className="tiny">
+            A diferencia de bloquear todo Safari, esto bloquea únicamente X y deja el resto del
+            navegador funcionando normal.
+          </p>
+        </div>
+      </div>
+
+      {/* Battle 3: Instagram Reels (iPhone) */}
       <div className="card stack">
         <div className="row">
           <div className="brand-logo">
             <Smartphone size={18} />
           </div>
           <div>
-            <h2 style={{ fontSize: 18 }}>1. Freno automático en iPhone (gratis)</h2>
-            <p className="tiny">Usando la app nativa “Atajos” (Shortcuts) de Apple</p>
+            <h2 style={{ fontSize: 18 }}>Batalla 3 · Instagram Reels (iPhone)</h2>
+            <p className="tiny">Doble truco gratis con la app nativa “Atajos” de Apple</p>
           </div>
         </div>
 
         <div className="card-elevated stack-sm">
-          <div style={{ fontWeight: 700, fontSize: 14 }}>Pasos en tu iPhone (solo 2 minutos):</div>
+          <div style={{ fontWeight: 700, fontSize: 14 }}>
+            Truco 1 · Pausa de 10s al abrir Instagram
+          </div>
           <ol style={{ margin: 0, paddingLeft: 18, color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.65 }}>
             <li>
-              Abre Safari con esta web publicada en HTTPS, toca <strong>Compartir</strong> →{' '}
-              <strong>Añadir a pantalla de inicio</strong> para tener el icono de Ancla.
+              Publica la carpeta <code>dist/</code> en HTTPS gratis y ábrela en Safari →{' '}
+              <strong>Compartir → Añadir a pantalla de inicio</strong>.
             </li>
             <li>
-              Abre la app <strong>Atajos</strong> → pestaña <strong>Automatización</strong> →{' '}
-              <strong>+</strong> → <strong>App</strong>.
+              En tu iPhone abre <strong>Atajos → Automatización → + → App</strong>.
             </li>
             <li>
-              Elige <strong>TikTok</strong> (o Instagram), marca <strong>Se abre</strong> y{' '}
-              <strong>Ejecutar inmediatamente</strong> (sin pedir confirmación).
+              Elige <strong>Instagram</strong>, marca <strong>Se abre</strong> y{' '}
+              <strong>Ejecutar inmediatamente</strong>.
             </li>
             <li>
-              Elige <strong>Nueva automatización en blanco</strong> → Añadir acción →{' '}
-              <strong>Abrir URL</strong> y pega el enlace de abajo para esa app.
+              Añade la acción <strong>Abrir URL</strong> y pega el enlace de{' '}
+              <strong>Instagram Reels</strong> de abajo.
             </li>
           </ol>
+        </div>
+
+        <div className="card-elevated stack-sm">
+          <div style={{ fontWeight: 700, fontSize: 14 }}>
+            Truco 2 · Reels en blanco y negro automático (brutal contra la dopamina)
+          </div>
+          <p className="muted">
+            Sin poner todo el iPhone en gris, solo cuando abres Instagram:
+            <br />1. En <strong>Atajos → Automatización → + → App</strong> → elige{' '}
+            <strong>Instagram</strong> → marca <strong>Se abre</strong> y{' '}
+            <strong>Ejecutar inmediatamente</strong> → añade la acción{' '}
+            <strong>Definir filtros de color → Activar</strong>.
+            <br />2. Crea una segunda automatización para <strong>Instagram</strong> → marca{' '}
+            <strong>Se cierra</strong> → <strong>Ejecutar inmediatamente</strong> →{' '}
+            <strong>Definir filtros de color → Desactivar</strong>.
+          </p>
+        </div>
+
+        <div className="card-elevated stack-sm">
+          <div style={{ fontWeight: 700, fontSize: 14 }}>Truco 3 · Respaldo de Tiempo de uso</div>
+          <p className="muted">
+            En <strong>Ajustes → Tiempo de uso → Límites de apps → Instagram</strong> añade un tope
+            diario realista (ej. 20 min) como segunda barrera.
+          </p>
         </div>
 
         <div className="stack-sm">
@@ -177,7 +289,7 @@ export function SetupGuide({
               value={baseUrlInput}
               onChange={(e) => setBaseUrlInput(e.target.value)}
               onBlur={() => onUpdateSettings({ deployedUrl: baseUrlInput.trim() })}
-              placeholder="https://patatafrita360-coder.github.io/ancla/"
+              placeholder="https://tu-ancla.netlify.app/"
             />
           </div>
           {isLocalhost && (
@@ -223,52 +335,11 @@ export function SetupGuide({
             );
           })}
         </div>
-
-        <div className="card-elevated stack-sm">
-          <div style={{ fontWeight: 700, fontSize: 14 }}>2 trucos extra gratis en iOS:</div>
-          <p className="muted">
-            • <strong>Escala de grises:</strong> Ajustes → Accesibilidad → Pantalla y tamaño de
-            texto → Filtros de color → Escala de grises. Sin colores brillantes el feed aburre en 2
-            minutos.
-            <br />• <strong>Límites de apps:</strong> Ajustes → Tiempo de uso → Límites de apps (pon
-            30 min/día a redes sociales para tener doble barrera).
-          </p>
-        </div>
       </div>
 
-      {/* Section 2: PC Chrome/Edge Extension */}
+      {/* Section 4: Personal Preferences */}
       <div className="card stack">
-        <div className="row">
-          <div className="brand-logo">
-            <Laptop size={18} />
-          </div>
-          <div>
-            <h2 style={{ fontSize: 18 }}>2. Bloqueador real en PC (Chrome / Edge / Brave)</h2>
-            <p className="tiny">Incluido gratis en la carpeta <code>extension/</code> del proyecto</p>
-          </div>
-        </div>
-
-        <ol style={{ margin: 0, paddingLeft: 18, color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.7 }}>
-          <li>
-            Abre <code>chrome://extensions</code> (o <code>edge://extensions</code>) en tu PC.
-          </li>
-          <li>
-            Activa arriba a la derecha el interruptor <strong>Modo de desarrollador</strong>.
-          </li>
-          <li>
-            Pulsa <strong>Cargar descomprimida</strong> y selecciona la carpeta{' '}
-            <code>ancla/extension</code>.
-          </li>
-          <li>
-            ¡Listo! Cada vez que entres en TikTok, Instagram, X, Reddit o YouTube Shorts, la
-            extensión te frenará 10 segundos con respiración o bloqueará todo en Modo Estricto.
-          </li>
-        </ol>
-      </div>
-
-      {/* Section 3: Personal Preferences */}
-      <div className="card stack">
-        <h2 style={{ fontSize: 18 }}>3. Tus ajustes personales</h2>
+        <h2 style={{ fontSize: 18 }}>Tus ajustes personales</h2>
 
         <div className="stack-sm">
           <div className="row-between">
@@ -339,7 +410,7 @@ export function SetupGuide({
             <input
               type="text"
               className="input"
-              placeholder="Añadir app (ej. Threads)"
+              placeholder="Añadir app o web (ej. YouTube Shorts)"
               value={newAppName}
               onChange={(e) => setNewAppName(e.target.value)}
               onKeyDown={(e) => {
@@ -356,10 +427,10 @@ export function SetupGuide({
         </div>
       </div>
 
-      {/* Section 4: Backup & Sync */}
+      {/* Section 5: Backup & Sync */}
       <div className="card stack">
         <div>
-          <h2 style={{ fontSize: 18 }}>4. Sincronizar PC ↔ iPhone o guardar copia</h2>
+          <h2 style={{ fontSize: 18 }}>Sincronizar PC ↔ iPhone o guardar copia</h2>
           <p className="tiny">
             Como Ancla no usa servidores ni cuentas, tus datos viven en tu dispositivo. Puedes
             pasarlos de PC a iPhone con un código rápido.

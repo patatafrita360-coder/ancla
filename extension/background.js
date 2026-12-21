@@ -1,14 +1,12 @@
-const DEFAULT_WEB_APP_URL = 'https://patatafrita360-coder.github.io/ancla/';
+const SITES_VERSION = 2;
 
 const DEFAULT_SITES = [
-  { pattern: 'tiktok.com', label: 'TikTok', enabled: true },
-  { pattern: 'instagram.com', label: 'Instagram', enabled: true },
-  { pattern: 'x.com', label: 'X (Twitter)', enabled: true },
-  { pattern: 'twitter.com', label: 'Twitter', enabled: true },
-  { pattern: 'reddit.com', label: 'Reddit', enabled: true },
-  { pattern: 'twitch.tv', label: 'Twitch', enabled: true },
-  { pattern: 'facebook.com', label: 'Facebook', enabled: false },
-  { pattern: 'youtube.com/shorts', label: 'YouTube Shorts', enabled: true },
+  { pattern: 'x.com', label: 'X', enabled: true },
+  { pattern: 'twitter.com', label: 'Twitter / X', enabled: true },
+  { pattern: 'instagram.com/reels', label: 'Instagram Reels', enabled: true },
+  { pattern: 'instagram.com', label: 'Instagram completo', enabled: false },
+  { pattern: 'youtube.com/shorts', label: 'YouTube Shorts', enabled: false },
+  { pattern: 'reddit.com', label: 'Reddit', enabled: false },
 ];
 
 function todayKey() {
@@ -19,31 +17,48 @@ function todayKey() {
   return `${y}-${m}-${d}`;
 }
 
+function getNextSevenAmTimestamp() {
+  const now = new Date();
+  const target = new Date(now.getTime());
+  target.setHours(7, 0, 0, 0);
+  if (now.getHours() >= 7 || target.getTime() - now.getTime() < 60 * 60_000) {
+    target.setDate(target.getDate() + 1);
+  }
+  return target.getTime();
+}
+
 async function getConfig() {
   const stored = await chrome.storage.local.get([
     'sites',
+    'sitesVersion',
     'passes',
     'strictLockUntil',
     'dailyStats',
     'webAppUrl',
   ]);
 
+  let sites = stored.sites;
+  if (!Array.isArray(sites) || sites.length === 0 || stored.sitesVersion !== SITES_VERSION) {
+    sites = DEFAULT_SITES;
+    await chrome.storage.local.set({ sites, sitesVersion: SITES_VERSION });
+  }
+
   let stats = stored.dailyStats;
   const key = todayKey();
   if (!stats || stats.date !== key) {
-    stats = { date: key, resisted: 0, passes: 0, attemptsBySite: {} };
+    stats = { date: key, resisted: 0, passes: 0, passMinutesToday: 0, attemptsBySite: {} };
+    await chrome.storage.local.set({ dailyStats: stats });
+  } else if (typeof stats.passMinutesToday !== 'number') {
+    stats = { ...stats, passMinutesToday: 0 };
     await chrome.storage.local.set({ dailyStats: stats });
   }
 
   return {
-    sites: Array.isArray(stored.sites) && stored.sites.length > 0 ? stored.sites : DEFAULT_SITES,
+    sites,
     passes: stored.passes && typeof stored.passes === 'object' ? stored.passes : {},
     strictLockUntil: typeof stored.strictLockUntil === 'number' ? stored.strictLockUntil : 0,
     dailyStats: stats,
-    webAppUrl:
-      typeof stored.webAppUrl === 'string' && stored.webAppUrl.trim()
-        ? stored.webAppUrl
-        : DEFAULT_WEB_APP_URL,
+    webAppUrl: typeof stored.webAppUrl === 'string' ? stored.webAppUrl : '',
   };
 }
 
@@ -90,6 +105,19 @@ function buildBlockedUrl(mode, site, originalUrl) {
   return `${base}?${params.toString()}`;
 }
 
+async function redirectOpenBlockedTabs(sites, mode) {
+  const tabs = await chrome.tabs.query({});
+  for (const tab of tabs) {
+    if (!tab.id || !tab.url) continue;
+    const matched = matchBlockedSite(tab.url, sites);
+    if (matched) {
+      await chrome.tabs.update(tab.id, {
+        url: buildBlockedUrl(mode, matched, tab.url),
+      });
+    }
+  }
+}
+
 async function checkAndRedirectTab(tabId, url) {
   if (!url || url.startsWith(chrome.runtime.getURL(''))) return;
   const config = await getConfig();
@@ -117,16 +145,9 @@ async function checkAndRedirectTab(tabId, url) {
 }
 
 chrome.runtime.onInstalled.addListener(async () => {
-  const existing = await chrome.storage.local.get(['sites', 'webAppUrl']);
-  const patch = {};
-  if (!existing.sites) {
-    patch.sites = DEFAULT_SITES;
-  }
-  if (!existing.webAppUrl) {
-    patch.webAppUrl = DEFAULT_WEB_APP_URL;
-  }
-  if (Object.keys(patch).length > 0) {
-    await chrome.storage.local.set(patch);
+  const existing = await chrome.storage.local.get(['sitesVersion']);
+  if (existing.sitesVersion !== SITES_VERSION) {
+    await chrome.storage.local.set({ sites: DEFAULT_SITES, sitesVersion: SITES_VERSION });
   }
 });
 
@@ -189,7 +210,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
 
     if (message.type === 'GRANT_PASS') {
-      const minutes = Number(message.minutes) || 5;
+      const minutes = Math.max(1, Number(message.minutes) || 3);
       const sitePattern = String(message.site || '');
       const targetUrl = String(message.url || '');
       const until = Date.now() + minutes * 60_000;
@@ -198,6 +219,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const nextStats = {
         ...config.dailyStats,
         passes: (config.dailyStats.passes || 0) + 1,
+        passMinutesToday: (config.dailyStats.passMinutesToday || 0) + minutes,
       };
 
       await chrome.storage.local.set({ passes: nextPasses, dailyStats: nextStats });
@@ -212,28 +234,28 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     }
 
     if (message.type === 'START_STRICT') {
-      const minutes = Math.max(5, Number(message.minutes) || 25);
+      const minutes = Math.max(5, Number(message.minutes) || 30);
       const until = Date.now() + minutes * 60_000;
       await chrome.storage.local.set({ strictLockUntil: until });
-      await chrome.alarms.create('strict_end', { delayInMinutes: minutes });
+      await chrome.alarms.create('strict_end', { when: until });
 
-      // Redirect any already-open blocked tabs immediately
-      const tabs = await chrome.tabs.query({});
-      for (const tab of tabs) {
-        if (!tab.id || !tab.url) continue;
-        const matched = matchBlockedSite(tab.url, config.sites);
-        if (matched) {
-          await chrome.tabs.update(tab.id, {
-            url: buildBlockedUrl('strict', matched, tab.url),
-          });
-        }
-      }
+      await redirectOpenBlockedTabs(config.sites, 'strict');
+      sendResponse({ ok: true, strictLockUntil: until });
+      return;
+    }
+
+    if (message.type === 'LOCK_UNTIL_TOMORROW') {
+      const until = getNextSevenAmTimestamp();
+      await chrome.storage.local.set({ strictLockUntil: until });
+      await chrome.alarms.create('strict_end', { when: until });
+
+      await redirectOpenBlockedTabs(config.sites, 'strict');
       sendResponse({ ok: true, strictLockUntil: until });
       return;
     }
 
     if (message.type === 'SAVE_SITES') {
-      await chrome.storage.local.set({ sites: message.sites });
+      await chrome.storage.local.set({ sites: message.sites, sitesVersion: SITES_VERSION });
       sendResponse({ ok: true });
       return;
     }

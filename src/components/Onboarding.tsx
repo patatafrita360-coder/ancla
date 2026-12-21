@@ -11,10 +11,10 @@ interface OnboardingProps {
 
 const SUGGESTED_APPS = [
   ...DEFAULT_TRAP_APPS,
-  'Facebook',
-  'Threads',
-  'LinkedIn',
+  'Instagram',
   'YouTube Shorts',
+  'Reddit',
+  'Twitch',
 ];
 
 export function Onboarding({ initialSettings, onFinish }: OnboardingProps) {
@@ -212,12 +212,13 @@ export function Onboarding({ initialSettings, onFinish }: OnboardingProps) {
               <div className="card-elevated stack-sm">
                 <div style={{ fontWeight: 700, fontSize: 14 }}>Cómo funciona Ancla en iPhone y PC:</div>
                 <p className="muted">
-                  1. <strong>En iPhone:</strong> conectas la app gratuita <em>Atajos</em> con Ancla
-                  para que al abrir TikTok o Instagram salte una respiración de 10s antes de entrar.
+                  1. <strong>En iPhone:</strong> frena <strong>Instagram Reels y X en Safari</strong>{' '}
+                  combinando Atajos de Apple (pausa de 10s + blanco y negro automático) y los límites
+                  nativos de Tiempo de uso.
                 </p>
                 <p className="muted">
-                  2. <strong>En PC:</strong> instalas la extensión incluida en Chrome/Edge y te
-                  frena en seco antes de perder una hora en el navegador.
+                  2. <strong>En PC:</strong> instalas la extensión incluida en Chrome y te bloquea{' '}
+                  <strong>X</strong> con respiración, pases de 3 minutos o bloqueo hasta mañana.
                 </p>
               </div>
 

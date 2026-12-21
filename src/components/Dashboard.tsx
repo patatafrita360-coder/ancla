@@ -125,11 +125,11 @@ export function Dashboard({ state, onOpenPause, onGoTab, onLogScreenTime }: Dash
                 <Smartphone size={13} /> Paso clave para iPhone y PC
               </span>
               <div style={{ fontWeight: 700, fontSize: 15 }}>
-                Configura el freno automático al abrir TikTok, Instagram o webs
+                Configura el freno automático para Reels y X en iPhone y Chrome
               </div>
               <p className="muted">
-                Usa Atajos de iOS (gratis) y la extensión de PC para que Ancla salte sola antes de
-                scrollear.
+                Incluye el bloqueador de X en Chrome, bloqueo real de x.com en Safari y el truco de
+                Reels en blanco y negro automático.
               </p>
             </div>
             <ArrowRight size={20} color="var(--accent-teal)" style={{ flexShrink: 0 }} />

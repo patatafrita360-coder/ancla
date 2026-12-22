@@ -236,6 +236,11 @@ export function SetupGuide({
           </div>
           <ol style={{ margin: 0, paddingLeft: 18, color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.65 }}>
             <li>
+              Abre <code>https://patatafrita360-coder.github.io/ancla/</code> en{' '}
+              <strong>Safari → Compartir → Añadir a pantalla de inicio</strong> para tener el icono
+              de Ancla en tu iPhone.
+            </li>
+            <li>
               Crea un modo de concentración llamado <strong>Ancla</strong> en{' '}
               <strong>Ajustes → Modos de concentración → + → Personalizado</strong>, permisivo:
               notificaciones de todas las apps y sin personalizar pantallas. Solo sirve de marca
@@ -250,17 +255,30 @@ export function SetupGuide({
             <li>
               En <strong>Atajos → Automatización → + → App → Instagram → Se abre → Ejecutar
               inmediatamente</strong>: <strong>Obtener enfoque actual</strong> →{' '}
-              <strong>Si</strong> el enfoque es <strong>Ancla</strong> →{' '}
+              <strong>Si</strong> <strong>Enfoque actual → Nombre → es → Ancla</strong> (toca la
+              variable para elegir la propiedad <em>Nombre</em>) →{' '}
               <strong>Detener este atajo</strong> → <strong>Si no</strong> →{' '}
               <strong>Abrir URL</strong> con el enlace de <strong>Instagram Reels</strong> de abajo
               → <strong>Fin del si</strong>.
             </li>
             <li>
+              <strong>Expulsión automática a los 5 minutos:</strong> en{' '}
+              <strong>Atajos → Automatización → + → Ancla (Modo de concentración) → Al
+              desactivarse → Ejecutar inmediatamente</strong>, añade la acción{' '}
+              <strong>Ir a la pantalla de inicio</strong> (o <strong>Abrir URL</strong> de Ancla).
+              Así el propio iPhone te saca de Reels aunque Safari esté congelado en segundo plano.
+            </li>
+            <li>
               Al confirmar en Ancla, «Entrar en Instagram ahora» ejecuta <strong>Ancla pase</strong>:
               marca de 5 minutos y entras sin que la automatización te devuelva aquí. Al caducar
-              la marca, la siguiente apertura vuelve a pasar por la pausa.
+              la marca, te saca de la app y la siguiente apertura vuelve a pasar por la pausa.
             </li>
           </ol>
+          <p className="tiny">
+            Nota: en iOS solo puede haber un modo de concentración activo a la vez; mientras dura el
+            pase de 5 min, <strong>Ancla</strong> sustituye temporalmente a <em>No molestar</em> o{' '}
+            <em>Sueño</em>.
+          </p>
         </div>
 
         <div className="card-elevated stack-sm">

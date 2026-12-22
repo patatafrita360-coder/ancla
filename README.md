@@ -38,12 +38,15 @@ Así bloqueas **solo X** y Safari sigue funcionando normal para todo lo demás.
    - Abre la app **Atajos** → **Automatización** → **+** → **App** → elige **Instagram**.
    - Marca **Se abre** y **Ejecutar inmediatamente** → añade la acción **Definir filtros de color → Activar**.
    - Crea otra automatización para **Instagram** → **Se cierra** → **Ejecutar inmediatamente** → **Definir filtros de color → Desactivar**.
-2. **Pausa consciente de 10 s antes de abrir Instagram (sin bucle):**
+2. **Pausa consciente de 10 s antes de abrir Instagram (sin bucle y con expulsión a los 5 min):**
+   - Primero instala Ancla en tu iPhone: abre `https://patatafrita360-coder.github.io/ancla/` en **Safari → Compartir → Añadir a pantalla de inicio**.
    - La automatización salta al abrir Instagram y te lleva a Ancla. Para poder entrar cuando confirmas, el pase usa un modo de concentración como marca temporal: mientras está activo, la automatización no te devuelve a Ancla.
    - Crea un modo de concentración llamado **Ancla** en **Ajustes → Modos de concentración → + → Personalizado**. Déjalo permisivo: permite notificaciones de todas las apps y no personalices pantallas, para que solo sirva de marca.
    - Crea un atajo llamado exactamente **Ancla pase** con estas acciones: **Ajustar fecha** (fecha actual + 5 minutos) → **Definir enfoque** (activar **Ancla** hasta esa fecha) → **Abrir app → Instagram**.
-   - En **Atajos → Automatización → + → App → Instagram → Se abre → Ejecutar inmediatamente**, pon: **Obtener enfoque actual** → **Si** el enfoque es **Ancla** → **Detener este atajo** → **Si no** → **Abrir URL** con `https://patatafrita360-coder.github.io/ancla/?pausa=Instagram%20Reels` → **Fin del si**.
-   - Al confirmar en Ancla, el botón «Entrar en Instagram ahora» ejecuta **Ancla pase**: activa la marca 5 minutos y abre Instagram sin bucle. Pasados esos 5 minutos, la siguiente apertura vuelve a pasar por la pausa.
+   - En **Atajos → Automatización → + → App → Instagram → Se abre → Ejecutar inmediatamente**, pon: **Obtener enfoque actual** → **Si** **`Enfoque actual → Nombre → es → Ancla`** (toca sobre la variable *Enfoque actual* y elige la propiedad *Nombre*, para que *No molestar* no se salte la pausa) → **Detener este atajo** → **Si no** → **Abrir URL** con `https://patatafrita360-coder.github.io/ancla/?pausa=Instagram%20Reels` → **Fin del si**.
+   - **Expulsión automática a los 5 minutos:** crea otra automatización en **Atajos → Automatización → + → Ancla (Modo de concentración) → Al desactivarse → Ejecutar inmediatamente** con la acción **Ir a la pantalla de inicio** (o **Abrir URL** de Ancla). Así el propio iPhone te saca de Reels a los 5 minutos exactos aunque Safari esté congelado en segundo plano.
+   - Al confirmar en Ancla, el botón «Entrar en Instagram ahora» ejecuta **Ancla pase**: activa la marca 5 minutos y abre Instagram sin bucle. Pasados esos 5 minutos, iOS te saca automáticamente y la siguiente apertura vuelve a pasar por la pausa.
+   - *Nota:* en iOS solo puede haber un modo de concentración activo a la vez; mientras dura el pase de 5 min, **Ancla** sustituye temporalmente a *No molestar* o *Sueño*.
 
 ---
 

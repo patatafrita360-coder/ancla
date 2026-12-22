@@ -31,6 +31,7 @@ export function PauseFlow({
   const [trigger, setTrigger] = useState<TriggerType>('inercia');
   const [passSecondsLeft, setPassSecondsLeft] = useState(5 * 60);
   const [passExpired, setPassExpired] = useState(false);
+  const isInstagram = appName.toLowerCase().includes('instagram');
 
   const alternative = useMemo(() => {
     const idx = Math.floor(Math.random() * MICRO_ALTERNATIVES.length);
@@ -277,11 +278,13 @@ export function PauseFlow({
                 <p className="muted">
                   {passExpired
                     ? `Ya pasaron tus 5 minutos en ${appName}. Cierra la app ahora antes de que empiece el scroll infinito.`
-                    : `Pulsa «Entrar en Instagram ahora»: el atajo Ancla pase activa tu pase de 5 minutos y abre Instagram sin que la automatización te devuelva aquí. Cuando acabe el temporizador sonará una campana suave para recordarte salir de ${appName}.`}
+                    : isInstagram
+                      ? 'Pulsa «Entrar en Instagram ahora»: el atajo Ancla pase activa el enfoque Ancla 5 minutos sin bucle; al desactivarse te sacará automáticamente.'
+                      : `Deja esta pantalla abierta en segundo plano. Cuando acabe el temporizador sonará una campana suave para recordarte salir de ${appName}.`}
                 </p>
               </div>
 
-              {!passExpired && appName.toLowerCase().includes('instagram') && (
+              {!passExpired && isInstagram && (
                 <a
                   className="btn btn-primary"
                   style={{ padding: '16px 18px', fontSize: 15, textDecoration: 'none' }}
